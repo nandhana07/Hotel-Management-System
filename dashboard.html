@@ -123,14 +123,464 @@
 
         </ul> -->
 
-        <nav class="menu">
+<nav class="menu">
 
+    <!-- DASHBOARD -->
     <a href="{{ url_for('home') }}" class="active">
         <span>🏠</span>
         Dashboard
     </a>
 
     <!-- BOOKINGS -->
+    <details class="menu-group" open>
+
+        <summary>
+            <div class="left">
+                <span>📋</span>
+                Bookings
+            </div>
+            <span class="arrow">›</span>
+        </summary>
+
+        <div class="submenu">
+
+            <a href="{{ url_for('home') }}">New Booking</a>
+
+            <a href="{{ url_for('view_bookings') }}">View Bookings</a>
+
+            <a href="#">Booking Calendar</a>
+
+            <a href="#">Pending Bookings</a>
+
+            <a href="#">Cancelled Bookings</a>
+
+            <a href="#">Check In</a>
+
+            <a href="#">Check Out</a>
+
+        </div>
+
+    </details>
+
+    <!-- ROOMS -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>🛏️</span>
+
+                Rooms
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <!-- Manage Rooms -->
+            <details class="submenu-group">
+
+                <summary>
+
+                    Manage Rooms
+
+                    <span class="arrow">›</span>
+
+                </summary>
+
+                <div class="submenu nested">
+
+                    <a href="#">Room List</a>
+
+                    <a href="#">Add Room</a>
+
+                    <a href="#">Room Types</a>
+
+                    <a href="#">Room Categories</a>
+
+                    <a href="#">Floors</a>
+
+                    <a href="#">Amenities</a>
+
+                    <a href="#">Room Pricing</a>
+
+                </div>
+
+            </details>
+
+            <a href="#">Room Availability</a>
+
+            <a href="#">Room Status</a>
+
+            <a href="#">Room Change</a>
+
+            <a href="#">Housekeeping</a>
+
+            <a href="#">Maintenance</a>
+
+        </div>
+
+    </details>
+
+    <!-- GUESTS -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>👤</span>
+
+                Guests
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Guest List</a>
+
+            <a href="#">Add Guest</a>
+
+            <a href="#">VIP Guests</a>
+
+            <a href="#">Guest History</a>
+
+            <a href="#">Blacklist</a>
+
+        </div>
+
+    </details>
+
+    <!-- BILLING -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>💳</span>
+
+                Billing
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Invoices</a>
+
+            <a href="#">Payments</a>
+
+            <a href="#">Refunds</a>
+
+            <a href="#">Pending Payments</a>
+
+            <a href="#">Tax Summary</a>
+
+        </div>
+
+    </details>
+
+    <!-- FOOD & RESTAURANT
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>🍽️</span>
+
+                Food & Restaurant
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Food Menu</a>
+
+            <a href="#">Food Orders</a>
+
+            <a href="#">Kitchen Orders</a>
+
+            <a href="#">Restaurant Bills</a>
+
+        </div>
+
+    </details> -->
+
+    <!-- FOOD & RESTAURANT -->
+<details class="menu-group">
+
+    <summary>
+
+        <div class="left">
+
+            <span>🍽️</span>
+
+            Food & Restaurant
+
+        </div>
+
+        <span class="arrow">›</span>
+
+    </summary>
+
+    <div class="submenu">
+
+        <!-- FOOD MENU -->
+        <details class="submenu-group">
+
+            <summary>
+
+                Food Menu
+
+                <span class="arrow">›</span>
+
+            </summary>
+
+            <div class="submenu nested">
+
+                <a href="#">
+                    Breakfast
+                </a>
+
+                <a href="#">
+                    Lunch
+                </a>
+
+                <a href="#">
+                    Snacks
+                </a>
+
+                <a href="#">
+                    Dinner
+                </a>
+
+                <a href="#">
+                    Beverages
+                </a>
+
+                <a href="#">
+                    Desserts
+                </a>
+
+            </div>
+
+        </details>
+
+        <a href="#">
+            Food Orders
+        </a>
+
+        <a href="#">
+            Kitchen Orders
+        </a>
+
+        <a href="#">
+            Restaurant Bills
+        </a>
+
+        <a href="#">
+            Table Reservations
+        </a>
+
+    </div>
+
+</details>
+
+    <!-- SERVICES -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>🛎️</span>
+
+                Services
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Laundry</a>
+
+            <a href="#">Spa</a>
+
+            <a href="#">Airport Pickup</a>
+
+            <a href="#">Extra Services</a>
+
+            <a href="#">Service Charges</a>
+
+        </div>
+
+    </details>
+
+    <!-- REPORTS -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>📊</span>
+
+                Reports
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Revenue Report</a>
+
+            <a href="#">Occupancy Report</a>
+
+            <a href="#">Booking Report</a>
+
+            <a href="#">Guest Report</a>
+
+            <a href="#">Room Report</a>
+
+            <a href="#">Payment Report</a>
+
+            <a href="#">Tax Report</a>
+
+            <a href="#">Food Sales</a>
+
+        </div>
+
+    </details>
+
+    <!-- OFFERS -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>🎁</span>
+
+                Offers
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Offers</a>
+
+            <a href="#">Coupons</a>
+
+            <a href="#">Seasonal Discounts</a>
+
+            <a href="#">Promo Codes</a>
+
+        </div>
+
+    </details>
+
+    <!-- STAFF -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>👨‍💼</span>
+
+                Staff
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Employees</a>
+
+            <a href="#">Departments</a>
+
+            <a href="#">Attendance</a>
+
+            <a href="#">Roles & Permissions</a>
+
+        </div>
+
+    </details>
+
+    <!-- SETTINGS -->
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>⚙️</span>
+
+                Settings
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">Hotel Information</a>
+
+            <a href="#">Taxes</a>
+
+            <a href="#">Payment Methods</a>
+
+            <a href="#">Email Settings</a>
+
+            <a href="#">Users</a>
+
+            <a href="#">Backup & Restore</a>
+
+        </div>
+
+    </details>
+
+</nav>
+        <!-- <nav class="menu">
+
+    <a href="{{ url_for('home') }}" class="active">
+        <span>🏠</span>
+        Dashboard
+    </a>
+
+  
     <details class="menu-group">
 
         <summary>
@@ -164,7 +614,7 @@
 
     </details>
 
-    <!-- ROOMS -->
+    
 
     <details class="menu-group">
 
@@ -184,7 +634,7 @@
 
         <div class="submenu">
 
-            <!-- Nested Menu -->
+            
 
             <details class="submenu-group">
 
@@ -222,8 +672,7 @@
 
     </details>
 
-    <!-- GUESTS -->
-
+    
     <details class="menu-group">
 
         <summary>
@@ -254,7 +703,7 @@
 
     </details>
 
-    <!-- BILLING -->
+  
 
     <details class="menu-group">
 
@@ -290,7 +739,7 @@
 
     </details>
 
-    <!-- REPORTS -->
+    
 
     <details class="menu-group">
 
@@ -326,7 +775,7 @@
 
     </details>
 
-</nav>
+</nav> -->
 
         <div class="sidebar-footer">
 
