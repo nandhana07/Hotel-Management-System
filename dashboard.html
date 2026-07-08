@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hotel Management Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =========================
+            SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🏨
+            </div>
+
+            <div class="logo-text">
+
+                <h2>HotelPro</h2>
+
+                <span>Management System</span>
+
+            </div>
+
+        </div>
+
+        <!-- <ul class="menu">
+
+            <li>
+                <a class="active" href="{{ url_for('home') }}">
+                    <span>🏠</span>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('home') }}">
+                    <span>📝</span>
+                    New Booking
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('view_bookings') }}">
+                    <span>📋</span>
+                    View Bookings
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>✅</span>
+                    Check In
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>🚪</span>
+                    Check Out
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>🛏️</span>
+                    Rooms
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>👤</span>
+                    Guests
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>💳</span>
+                    Billing
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>📈</span>
+                    Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>🎁</span>
+                    Offers
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>⚙️</span>
+                    Settings
+                </a>
+            </li>
+
+        </ul> -->
+
+        <nav class="menu">
+
+    <a href="{{ url_for('home') }}" class="active">
+        <span>🏠</span>
+        Dashboard
+    </a>
+
+    <!-- BOOKINGS -->
+    <details class="menu-group">
+
+        <summary>
+            <div class="left">
+                <span>📋</span>
+                Bookings
+            </div>
+
+            <span class="arrow">›</span>
+        </summary>
+
+        <div class="submenu">
+
+            <a href="{{ url_for('home') }}">
+                New Booking
+            </a>
+
+            <a href="{{ url_for('view_bookings') }}">
+                View Bookings
+            </a>
+
+            <a href="#">
+                Check In
+            </a>
+
+            <a href="#">
+                Check Out
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- ROOMS -->
+
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>🛏️</span>
+
+                Rooms
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <!-- Nested Menu -->
+
+            <details class="submenu-group">
+
+                <summary>
+
+                    Manage Rooms
+
+                    <span class="arrow">›</span>
+
+                </summary>
+
+                <div class="submenu nested">
+
+                    <a href="#">
+                        Room Types
+                    </a>
+
+                    <a href="#">
+                        Room Availability
+                    </a>
+
+                </div>
+
+            </details>
+
+            <a href="#">
+                Housekeeping
+            </a>
+
+            <a href="#">
+                Room Change
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- GUESTS -->
+
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>👤</span>
+
+                Guests
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">
+                Guest List
+            </a>
+
+            <a href="#">
+                Add Guest
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- BILLING -->
+
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>💳</span>
+
+                Billing
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">
+                Payments
+            </a>
+
+            <a href="#">
+                Invoices
+            </a>
+
+            <a href="#">
+                Refunds
+            </a>
+
+        </div>
+
+    </details>
+
+    <!-- REPORTS -->
+
+    <details class="menu-group">
+
+        <summary>
+
+            <div class="left">
+
+                <span>📊</span>
+
+                Reports
+
+            </div>
+
+            <span class="arrow">›</span>
+
+        </summary>
+
+        <div class="submenu">
+
+            <a href="#">
+                Occupancy Report
+            </a>
+
+            <a href="#">
+                Revenue Report
+            </a>
+
+            <a href="#">
+                Checked In Guests
+            </a>
+
+        </div>
+
+    </details>
+
+</nav>
+
+        <div class="sidebar-footer">
+
+            <div class="admin">
+
+                <div class="admin-avatar">
+                    FD
+                </div>
+
+                <div>
+
+                    <h4>Front Desk</h4>
+
+                    <p>Administrator</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- =========================
+            MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+        <!-- ===========================
+        TOP NAVBAR
+============================ -->
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <h1>Good Morning 👋</h1>
+
+        <p>
+            Welcome back! Here's what's happening at your hotel today.
+        </p>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                placeholder="Search bookings, guests, rooms...">
+
+        </div>
+
+        <button class="notification-btn">
+
+            🔔
+
+            <span class="notification-count">
+                3
+            </span>
+
+        </button>
+
+        <div class="profile">
+
+            <div class="profile-img">
+
+                FD
+
+            </div>
+
+            <div class="profile-info">
+
+                <h4>Front Desk</h4>
+
+                <p>Administrator</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ===========================
+        HERO SECTION
+============================ -->
+
+<section class="hero">
+
+    <div class="hero-card">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                HOTEL MANAGEMENT SYSTEM
+            </span>
+
+            <h2>
+                Manage Your Hotel<br>
+                Smarter & Faster
+            </h2>
+
+            <p>
+
+                Monitor bookings, check-ins, check-outs,
+                revenue, occupancy and room availability
+                from one beautiful dashboard.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('home') }}" class="btn-primary">
+
+                    + New Booking
+
+                </a>
+
+                <a href="{{ url_for('view_bookings') }}" class="btn-secondary">
+
+                    View Bookings
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <div class="hero-circle big"></div>
+
+            <div class="hero-circle small"></div>
+
+            <div class="hero-card-mini">
+
+                <h3>Today's Revenue</h3>
+
+                <span>₹1,20,500</span>
+
+                <p>+18% from yesterday</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+        DASHBOARD CONTENT
+============================ -->
+
+<section class="dashboard-grid">
+
+    <!-- ===========================
+        STATISTICS CARDS
+============================ -->
+
+<div class="stats">
+
+    <div class="stat-card blue">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                🛏️
+            </div>
+
+            <span class="stat-change up">
+                ↑ 8%
+            </span>
+
+        </div>
+
+        <h2>82%</h2>
+
+        <p>Room Occupancy</p>
+
+    </div>
+
+    <div class="stat-card green">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                💰
+            </div>
+
+            <span class="stat-change up">
+                ↑ 15%
+            </span>
+
+        </div>
+
+        <h2>₹1.20L</h2>
+
+        <p>Today's Revenue</p>
+
+    </div>
+
+    <div class="stat-card orange">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                ✅
+            </div>
+
+            <span class="stat-change up">
+                ↑ 4
+            </span>
+
+        </div>
+
+        <h2>18</h2>
+
+        <p>Check-ins Today</p>
+
+    </div>
+
+    <div class="stat-card purple">
+
+        <div class="stat-top">
+
+            <div class="stat-icon">
+                🏨
+            </div>
+
+            <span class="stat-change down">
+                ↓ 2
+            </span>
+
+        </div>
+
+        <h2>27</h2>
+
+        <p>Available Rooms</p>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+        QUICK ACTIONS
+============================ -->
+
+<div class="quick-actions">
+
+    <div class="section-title">
+
+        <h2>Quick Actions</h2>
+
+        <p>Frequently used operations</p>
+
+    </div>
+
+    <div class="action-grid">
+
+        <a href="{{ url_for('home') }}" class="action-card">
+
+            <div class="action-icon">
+                ➕
+            </div>
+
+            <h3>New Booking</h3>
+
+            <p>Create a new reservation</p>
+
+        </a>
+
+        <a href="#" class="action-card">
+
+            <div class="action-icon">
+                🛎️
+            </div>
+
+            <h3>Check In</h3>
+
+            <p>Guest arrival</p>
+
+        </a>
+
+        <a href="#" class="action-card">
+
+            <div class="action-icon">
+                🚪
+            </div>
+
+            <h3>Check Out</h3>
+
+            <p>Complete guest checkout</p>
+
+        </a>
+
+        <a href="#" class="action-card">
+
+            <div class="action-icon">
+                🛏️
+            </div>
+
+            <h3>Manage Rooms</h3>
+
+            <p>Update room availability</p>
+
+        </a>
+
+        <a href="#" class="action-card">
+
+            <div class="action-icon">
+                👥
+            </div>
+
+            <h3>Guests</h3>
+
+            <p>View guest records</p>
+
+        </a>
+
+        <a href="#" class="action-card">
+
+            <div class="action-icon">
+                📊
+            </div>
+
+            <h3>Reports</h3>
+
+            <p>Generate reports</p>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+        REVENUE & ROOM STATUS
+============================ -->
+
+<div class="dashboard-row">
+
+    <!-- Revenue Chart -->
+
+    <div class="chart-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Revenue Overview</h2>
+
+                <p>Last 7 Days</p>
+
+            </div>
+
+            <button class="view-btn">
+                View Report
+            </button>
+
+        </div>
+
+        <!-- Simple CSS Chart -->
+
+        <div class="chart">
+
+            <div class="bars">
+
+                <div class="bar" style="height:55%">
+                    <span>Mon</span>
+                </div>
+
+                <div class="bar" style="height:75%">
+                    <span>Tue</span>
+                </div>
+
+                <div class="bar" style="height:60%">
+                    <span>Wed</span>
+                </div>
+
+                <div class="bar" style="height:90%">
+                    <span>Thu</span>
+                </div>
+
+                <div class="bar" style="height:80%">
+                    <span>Fri</span>
+                </div>
+
+                <div class="bar" style="height:100%">
+                    <span>Sat</span>
+                </div>
+
+                <div class="bar" style="height:70%">
+                    <span>Sun</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Room Status -->
+
+    <div class="status-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Room Status</h2>
+
+                <p>Today's Summary</p>
+
+            </div>
+
+        </div>
+
+        <div class="room-status">
+
+            <div class="status-item">
+
+                <div class="status-left">
+
+                    <div class="dot green"></div>
+
+                    <span>Available</span>
+
+                </div>
+
+                <h3>27</h3>
+
+            </div>
+
+            <div class="status-item">
+
+                <div class="status-left">
+
+                    <div class="dot red"></div>
+
+                    <span>Occupied</span>
+
+                </div>
+
+                <h3>61</h3>
+
+            </div>
+
+            <div class="status-item">
+
+                <div class="status-left">
+
+                    <div class="dot yellow"></div>
+
+                    <span>Cleaning</span>
+
+                </div>
+
+                <h3>8</h3>
+
+            </div>
+
+            <div class="status-item">
+
+                <div class="status-left">
+
+                    <div class="dot blue"></div>
+
+                    <span>Reserved</span>
+
+                </div>
+
+                <h3>12</h3>
+
+            </div>
+
+            <div class="status-item">
+
+                <div class="status-left">
+
+                    <div class="dot gray"></div>
+
+                    <span>Maintenance</span>
+
+                </div>
+
+                <h3>3</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===========================
+        RECENT BOOKINGS
+============================ -->
+
+<div class="recent-bookings">
+
+    <div class="card-header">
+
+        <div>
+
+            <h2>Recent Bookings</h2>
+
+            <p>Latest Reservations</p>
+
+        </div>
+
+        <a href="{{ url_for('view_bookings') }}" class="view-btn">
+            View All
+        </a>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Booking ID</th>
+
+                <th>Guest</th>
+
+                <th>Room</th>
+
+                <th>Check In</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>#BK1024</td>
+
+                <td>John Mathew</td>
+
+                <td>205</td>
+
+                <td>08 Jul 2026</td>
+
+                <td>
+                    <span class="badge green">
+                        Checked In
+                    </span>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>#BK1025</td>
+
+                <td>Priya Nair</td>
+
+                <td>308</td>
+
+                <td>08 Jul 2026</td>
+
+                <td>
+                    <span class="badge blue">
+                        Reserved
+                    </span>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>#BK1026</td>
+
+                <td>Rahul Das</td>
+
+                <td>104</td>
+
+                <td>09 Jul 2026</td>
+
+                <td>
+                    <span class="badge orange">
+                        Pending
+                    </span>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>#BK1027</td>
+
+                <td>Anjali George</td>
+
+                <td>401</td>
+
+                <td>09 Jul 2026</td>
+
+                <td>
+                    <span class="badge red">
+                        Cancelled
+                    </span>
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+</body>
+
+</html>

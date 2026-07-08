@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Hotel Booking</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='booking.css') }}">
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<script>
+
+window.onload=function(){
+
+showAlert("{{ messages[0] }}");
+
+};
+
+</script>
+{% endif %}
+{% endwith %}
+
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="booking-card">
+
+<div class="heading">
+
+<h1>Hotel Booking</h1>
+
+<p>Create a new reservation</p>
+
+</div>
+
+<form action="{% if edit %}
+{{ url_for('update_booking', booking_id=booking.BookingID) }}
+{% else %}
+{{ url_for('save_booking') }}
+{% endif %}"
+method="POST"
+      autocomplete="off"
+      onsubmit="return validateForm()">
+
+
+<!-- =============================
+        GUEST INFORMATION
+============================= -->
+
+<div class="section">
+
+<h2>Guest Information</h2>
+
+<!-- Row 1 -->
+
+<div class="row">
+
+    <div class="input-group">
+
+        <label>Guest Name</label>
+
+        <input
+type="text"
+name="guest_name"
+placeholder="Enter guest name"
+value="{{ booking.GuestName if booking else '' }}"
+required>
+
+    </div>
+
+    <div class="input-group">
+
+        <label>Phone Number</label>
+
+        <input
+        type="text"
+        id="phone"
+        name="phone"
+        value="{{ booking.Phone if booking else '' }}"
+        maxlength="10"
+        placeholder="10 digit mobile number"
+        required>
+
+    </div>
+
+    <div class="input-group">
+
+        <label>Email</label>
+
+        <input
+        type="email"
+        name="email"
+        value="{{ booking.Email if booking else '' }}"
+        placeholder="Enter email"
+        required>
+
+    </div>
+
+</div>
+
+<!-- Row 2 -->
+
+<div class="row">
+
+    <div class="input-group">
+
+        <label>Nationality</label>
+
+        <input
+        type="text"
+        name="nationality"
+        value="{{ booking.Nationality if booking else '' }}"
+        placeholder="Nationality"
+        required>
+
+    </div>
+
+    <div class="input-group">
+
+        <label>Gender</label>
+
+        <div class="radio-group">
+
+            <label class="radio-item">
+                <input type="radio" name="gender" value="Male" {% if booking and booking.Gender=="Male" %}checked{% endif %} required>
+                <span>Male</span>
+            </label>
+
+            <label class="radio-item">
+               <input type="radio" name="gender" value="Female" {% if booking and booking.Gender=="Female" %}checked{% endif %}>
+                <span>Female</span>
+            </label>
+
+            <label class="radio-item">
+                <input type="radio" name="gender" value="Other" {% if booking and booking.Gender=="Other" %}checked{% endif %}>
+                <span>Other</span>
+            </label>
+
+        </div>
+
+    </div>
+
+    <div class="input-group">
+
+        <label>Date of Birth</label>
+
+        <input
+        type="date"
+        id="dob"
+        value="{{ booking.DateOfBirth if booking else '' }}"
+        name="dob"
+        required>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- =============================
+<!-- =============================
+        STAY DETAILS
+============================= -->
+
+<div class="section">
+
+    <h2>Stay Details</h2>
+
+    <!-- Row 1 -->
+
+    <div class="row">
+
+        <!-- <div class="input-group">
+
+            <label>Room Type</label>
+
+            <div class="search-dropdown">
+
+                <input
+                    type="text"
+                    id="roomSearch"
+                    value="{{ booking.RoomType if booking else '' }}"
+                    placeholder="Search room type..."
+                    autocomplete="off"
+                    required>
+
+                <input
+                    type="hidden"
+                    value="{{ booking.RoomType if booking else '' }}"
+                    name="room_type"
+                    id="roomValue">
+
+                <div class="dropdown-list" id="roomList">
+
+                    <div class="dropdown-item">Standard</div>
+                    <div class="dropdown-item">Deluxe</div>
+                    <div class="dropdown-item">Suite</div>
+                    <div class="dropdown-item">Executive</div>
+                    <div class="dropdown-item">Family Room</div>
+                    <div class="dropdown-item">Sea View Deluxe</div>
+                    <div class="dropdown-item">Garden Villa</div>
+                    <div class="dropdown-item">Presidential Suite</div>
+
+                </div>
+
+            </div>
+
+        </div> -->
+
+<div class="input-group">
+
+<!-- <label>Room Type</label> -->
+
+<!-- <div class="search-dropdown">
+
+<input
+type="text"
+id="roomSearch"
+placeholder="Search Room Type"
+value="{{ booking.RoomType if booking else '' }}"
+autocomplete="off">
+
+<input
+type="hidden"
+name="room_type"
+id="roomValue"
+value="{{ booking.RoomType if booking else '' }}">
+
+<div id="roomList" class="dropdown-list">
+
+<div class="dropdown-item">Standard</div>
+<div class="dropdown-item">Deluxe</div>
+<div class="dropdown-item">Suite</div>
+<div class="dropdown-item">Executive</div>
+<div class="dropdown-item">Family Room</div>
+<div class="dropdown-item">Sea View Deluxe</div>
+<div class="dropdown-item">Garden Villa</div>
+<div class="dropdown-item">Presidential Suite</div>
+
+</div>
+
+</div> -->
+
+<div class="input-group">
+
+<label>Room Type</label>
+
+<input
+type="text"
+name="room_type"
+list="roomTypes"
+value="{{ booking.RoomType if booking else '' }}"
+placeholder="Search Room Type"
+required>
+
+<datalist id="roomTypes">
+
+<option value="Standard">
+<option value="Deluxe">
+<option value="Suite">
+<option value="Executive">
+<option value="Family Room">
+<option value="Sea View Deluxe">
+<option value="Garden Villa">
+<option value="Presidential Suite">
+
+</datalist>
+
+</div>
+
+</div>
+
+        <div class="input-group">
+
+            <label>Check In</label>
+
+            <input
+                type="date"
+                id="checkin"
+                name="checkin"
+                value="{{ booking.CheckInDate if booking else '' }}"
+                required>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Check Out</label>
+
+            <input
+                type="date"
+                id="checkout"
+                name="checkout"
+                value="{{ booking.CheckOutDate if booking else '' }}"
+                required>
+
+        </div>
+
+    </div>
+
+    <!-- Row 2 -->
+
+    <div class="row">
+
+        <div class="input-group">
+
+            <label>Adults</label>
+
+            <input
+                type="number"
+                name="adults"
+                value="{{ booking.Adults if booking else 1 }}"
+                min="1"
+                required>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Children</label>
+
+            <input
+                type="number"
+                name="children"
+                value="{{ booking.Children if booking else 0 }}"
+                min="0"
+                required>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Special Request</label>
+
+            <input
+                type="text"
+                name="special_request"
+                value="{{ booking.SpecialRequest if booking else '' }}"
+                placeholder="Any special request">
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =============================
+        IDENTITY
+============================= -->
+
+<div class="section">
+
+    <h2>Identity</h2>
+
+    <div class="row">
+
+        <div class="input-group">
+
+            <label>ID Proof</label>
+
+            <select name="id_type">
+
+                <option value="Aadhaar"
+                {% if booking and booking.IDProofType=="Aadhaar" %}selected{% endif %}>
+                Aadhaar
+                </option>
+
+                <option value="Passport"
+                {% if booking and booking.IDProofType=="Passport" %}selected{% endif %}>
+                Passport
+                </option>
+
+                <option value="PAN Card"
+                {% if booking and booking.IDProofType=="PAN Card" %}selected{% endif %}>
+                PAN Card
+                </option>
+
+                <option value="Driving Licence"
+                {% if booking and booking.IDProofType=="Driving Licence" %}selected{% endif %}>
+                Driving Licence
+                </option>
+
+                <option value="Voter ID"
+                {% if booking and booking.IDProofType=="Voter ID" %}selected{% endif %}>
+                Voter ID
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>ID Number</label>
+
+            <input
+            type="text"
+            name="id_number"
+            value="{{ booking.IDProofNumber if booking else '' }}"
+            placeholder="Enter ID Number">
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Address</label>
+
+            <input
+            type="text"
+            name="address"
+            value="{{ booking.Address if booking else '' }}"
+            placeholder="Enter Address">
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =============================
+        BUTTONS
+============================= -->
+
+<div class="button-row">
+
+    <button type="submit" class="primary-btn">
+
+        {% if edit %}
+Update Booking
+{% else %}
+Book Now
+{% endif %}
+
+    </button>
+
+    <a href="/view_bookings" class="secondary-btn">
+
+        View Bookings
+
+    </a>
+
+    <a href="/" class="secondary-btn">
+
+        Home
+
+    </a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- =============================
+        FORM VALIDATION
+============================= -->
+
+<script>
+
+function validateForm(){
+
+    let checkin=document.getElementById("checkin").value;
+
+    let checkout=document.getElementById("checkout").value;
+
+    let phone=document.getElementById("phone").value.trim();
+
+    let today=new Date().toISOString().split("T")[0];
+
+    if(!/^[0-9]{10}$/.test(phone)){
+
+        showAlert("Phone Number must contain exactly 10 digits.");
+
+        return false;
+
+    }
+
+    if(checkin<today){
+
+        showAlert("Check-In Date cannot be in the past!");
+
+        return false;
+
+    }
+
+    if(checkout<=checkin){
+
+        showAlert("Check-Out Date must be later than Check-In Date!");
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+</script>
+
+
+<!-- =============================
+        AGE VALIDATION
+============================= -->
+
+<script>
+
+document.querySelector("form").addEventListener("submit",function(e){
+
+const dob=document.getElementById("dob").value;
+
+if(dob==="") return;
+
+const birthDate=new Date(dob);
+
+const today=new Date();
+
+let age=today.getFullYear()-birthDate.getFullYear();
+
+const monthDiff=today.getMonth()-birthDate.getMonth();
+
+if(monthDiff<0 || (monthDiff===0 && today.getDate()<birthDate.getDate())){
+
+age--;
+
+}
+
+if(age<18){
+
+showAlert("Guest must be at least 18 years old.");
+
+e.preventDefault();
+
+}
+
+});
+
+</script>
+
+
+<!-- =============================
+        ALERT POPUP
+============================= -->
+
+<div id="customAlert" class="alert-overlay">
+
+<div class="alert-box">
+
+<div id="alertIcon" class="alert-icon"></div>
+
+<h2 id="alertTitle"></h2>
+
+<p id="alertMessage"></p>
+
+<button onclick="closeAlert()">
+
+OK
+
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function showAlert(message){
+
+let icon=document.getElementById("alertIcon");
+
+let title=document.getElementById("alertTitle");
+
+if(message.toLowerCase().includes("success")){
+
+icon.innerHTML="✅";
+
+title.innerHTML="Success";
+
+title.style.color="#16a34a";
+
+}
+
+else{
+
+icon.innerHTML="⚠️";
+
+title.innerHTML="Validation Error";
+
+title.style.color="#dc2626";
+
+}
+
+document.getElementById("alertMessage").innerHTML=message;
+
+document.getElementById("customAlert").style.display="flex";
+
+}
+
+function closeAlert(){
+
+document.getElementById("customAlert").style.display="none";
+
+}
+
+</script>
+
+<script>
+
+// const roomSearch=document.getElementById("roomSearch");
+
+// const roomList=document.getElementById("roomList");
+
+// const roomValue=document.getElementById("roomValue");
+
+// roomSearch.addEventListener("focus",()=>{
+
+// roomList.style.display="block";
+
+// });
+
+// roomSearch.addEventListener("keyup",function(){
+
+// const filter=this.value.toLowerCase();
+
+// const items=document.querySelectorAll(".dropdown-item");
+
+// items.forEach(function(item){
+
+// const txt=item.innerText.toLowerCase();
+
+// item.style.display=txt.includes(filter)?"block":"none";
+
+// });
+
+// });
+
+// document.querySelectorAll(".dropdown-item").forEach(function(item){
+
+// item.addEventListener("click",function(){
+
+// roomSearch.value=this.innerText;
+
+// roomValue.value=this.innerText;
+
+// roomList.style.display="none";
+
+// });
+
+// });
+
+// document.addEventListener("click",function(e){
+
+// if(!document.querySelector(".search-dropdown").contains(e.target)){
+
+// roomList.style.display="none";
+
+// }
+
+// });
+
+
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTEL BOOKING FORM</title>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<script>
+window.onload = function () {
+    showAlert("{{ messages[0] }}");
+};
+</script>
+{% endif %}
+{% endwith %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>HOTEL BOOKING FORM</h1>
+
+<form action="/save_booking" method="POST" autocomplete="off" onsubmit="return validateForm()">
+        
+        <div class="row">
+            <div class="input-group">
+                <label>Guest Name</label>
+                <input type="text"
+                       name="guest_name"
+                       placeholder="Enter Guest Name"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text"
+       id="phone"
+       name="phone"
+       placeholder="Enter 10-digit Phone Number"
+       maxlength="10"
+       required>
+            </div>
+        </div>
+
+       
+        <div class="row">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email"
+                       name="email"
+                       placeholder="Enter Email"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Room Type</label>
+                <select name="room_type" required>
+                    <option value="">-- Select Room Type --</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Deluxe">Deluxe</option>
+                    <option value="Suite">Suite</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="input-group">
+                <label>Check-In Date</label>
+                <input type="date"
+       id="checkin"
+       name="checkin"
+       value="{{ form.get('checkin','') if form else '' }}"
+       required>
+            </div>
+
+            <div class="input-group">
+                <label>Check-Out Date</label>
+                <input type="date"
+       id="checkout"
+       name="checkout"
+       value="{{ form.get('checkout','') if form else '' }}"
+       required>
+            </div>
+        </div>
+
+      
+        <div class="row">
+            <div class="input-group">
+                <label>Adults</label>
+                <input type="number"
+                       name="adults"
+                       value="1"
+                       min="1"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Children</label>
+                <input type="number"
+                       name="children"
+                       value="0"
+                       min="0"
+                       required>
+            </div>
+        </div>
+
+    
+        <div class="row">
+
+            <div class="input-group">
+                <label>Nationality</label>
+                <input type="text"
+                       name="nationality"
+                       placeholder="Enter Nationality"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Gender</label>
+
+                <select name="gender" required>
+                    <option value="">-- Select Gender --</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+
+
+<script>
+   function validateForm() {
+
+    let checkin = document.getElementById("checkin").value;
+    let checkout = document.getElementById("checkout").value;
+    let phone = document.getElementById("phone").value.trim();
+
+    let today = new Date().toISOString().split("T")[0];
+
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+    showAlert("Phone Number must contain exactly 10 digits.");
+    return false;
+    }
+
+    if (checkin < today) {
+        showAlert("Check-In Date cannot be in the past!");
+        return false;
+    }
+
+    if (checkout <= checkin) {
+        showAlert("Check-Out Date must be later than Check-In Date!");
+        return false;
+    }
+
+    return true;
+}
+</script>
+      
+
+
+
+        <div class="row">
+
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <input type="date"
+                       id="dob"
+                       name="dob"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Address</label>
+                <input type="text"
+                       name="address"
+                       placeholder="Enter Address"
+                       required>
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="input-group">
+                <label>ID Proof Type</label>
+                <select name="id_type" required>
+                    <option value="">-- Select ID Proof --</option>
+                    <option>Aadhaar</option>
+                    <option>Passport</option>
+                    <option>Driving Licence</option>
+                    <option>Voter ID</option>
+                    <option>PAN Card</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+                <label>ID Proof Number</label>
+                <input type="text"
+                       name="id_number"
+                       placeholder="Enter ID Number"
+                       required>
+            </div>
+
+        </div>
+
+       
+        <div class="row">
+            <div class="input-group full">
+                <label>Special Request</label>
+                <textarea
+                    name="special_request"
+                    rows="4"
+                    placeholder="Any Special Request"
+                    required></textarea>
+            </div>
+        </div>
+
+        <button type="submit">
+            Book Now
+        </button>
+
+        <a href="/view_bookings" class="view-btn">
+            View Bookings
+        </a>
+
+        <a href="/" class="view-btn">
+            🏠HOME
+        </a>
+
+    </form>
+
+</div>
+
+
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+
+    const dob = document.getElementById("dob").value;
+
+    if (dob === "") return;
+
+    const birthDate = new Date(dob);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    if (age < 18) {
+        showAlert("Guest must be at least 18 years old.");
+        e.preventDefault();  
+    }
+
+});
+</script>
+
+<div id="customAlert" class="alert-overlay">
+    <div class="alert-box">
+        <span id="alertIcon" class="alert-icon"></span>
+        <h2 id="alertTitle"></h2>
+        <p id="alertMessage"></p>
+
+        <button onclick="closeAlert()">OK</button>
+    </div>
+</div>
+
+
+<script>
+function showAlert(message) {
+
+    let icon = document.getElementById("alertIcon");
+    let title = document.getElementById("alertTitle");
+
+    if (message.toLowerCase().includes("success")) {
+
+        icon.innerHTML = "✅";
+        title.innerHTML = "Success";
+        title.style.color = "green";
+
+    } else {
+
+        icon.innerHTML = "⚠️";
+        title.innerHTML = "Validation Error";
+        title.style.color = "#d32f2f";
+
+    }
+
+    document.getElementById("alertMessage").innerText = message;
+    document.getElementById("customAlert").style.display = "flex";
+}
+
+
+function closeAlert() {
+    document.getElementById("customAlert").style.display = "none";
+}
+</script>
+
+</body>
+</html> -->
